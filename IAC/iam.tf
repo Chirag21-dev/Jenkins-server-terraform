@@ -11,7 +11,7 @@ resource "aws_iam_role" "jenkins_role" {
       Action = "sts:AssumeRole"
     }]
   })
-}
+} 
 
 resource "aws_iam_role_policy_attachment" "ssm" {
   role = aws_iam_role.jenkins_role.name
