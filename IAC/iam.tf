@@ -1,5 +1,5 @@
 resource "aws_iam_role" "jenkins_role" {
-  name = "newjenkins-ec2"
+  name = "newjenkins-ec21"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
