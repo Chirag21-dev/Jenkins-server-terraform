@@ -70,13 +70,28 @@ resource "aws_route_table_association" "jenkins_rta" {
   route_table_id = aws_route_table.jenkins_rt.id
 }
 
+resource "tls_private_key" "mykey" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
+resource "aws_key_pair" "mykey" {
+  key_name   = "newjenkins-key"
+  public_key = tls_private_key.mykey.public_key_openssh
+}
+
+resource "local_sensitive_file" "private_key" {
+  content         = tls_private_key.mykey.private_key_pem
+  filename        = "${path.module}/terraform-key.pem"
+  file_permission = "0600"
+}
 # Jenkins EC2
 resource "aws_instance" "jenkins" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.jenkins_subnet.id
   vpc_security_group_ids = [aws_security_group.jenkins_sg.id]
-  key_name               = var.key_name
+  key_name               = aws_key_pair.mykey.key_name
   iam_instance_profile   = aws_iam_instance_profile.jenkins_profile.name
 
   user_data = file("${path.module}/userdata.sh")
