@@ -20,6 +20,6 @@ resource "aws_iam_role_policy_attachment" "ssm" {
 }
 
 resource "aws_iam_instance_profile" "jenkins_profile" {
-  name = "newjenkins-instance-profile"
+  name = "newjenkins-instance-profile1"
   role = aws_iam_role.jenkins_role.name
 } 
