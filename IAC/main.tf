@@ -16,7 +16,7 @@ data "aws_ami" "ubuntu" {
     name   = "virtualization-type"
     values = ["hvm"]
   }
-}
+} 
 
 # VPC
 resource "aws_vpc" "jenkins_vpc" {
