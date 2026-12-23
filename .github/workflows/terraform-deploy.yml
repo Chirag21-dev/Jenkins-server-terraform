@@ -108,6 +108,22 @@ jobs:
       id: drift
       run: terraform plan -refresh-only -detailed-exitcode -input=false -no-color
 
+    - name: Evaluate Drift
+     run: |
+      EXIT_CODE="${{ steps.drift.outputs.exitcode }}"
+
+    if [ "$EXIT_CODE" = "0" ]; then
+      echo "No infrastructure drift detected."
+
+    elif [ "$EXIT_CODE" = "2" ]; then
+      echo "Infrastructure drift detected!"
+      exit 1
+
+    else
+      echo "Terraform execution failed!"
+      exit 1
+    fi
+
       # On push to "main", build or change infrastructure according to Terraform configuration files
       # Note: It is recommended to set up a required "strict" status check in your repository for "Terraform Cloud". See the documentation on "strict" required status checks for more information: https://help.github.com/en/github/administering-a-repository/types-of-required-status-checks
     #- name: Terraform Apply
