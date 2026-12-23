@@ -69,6 +69,7 @@ jobs:
     defaults:
       run:
         shell: bash
+        working-directory: ./IAC
 
     steps:
     # Checkout the repository to the GitHub Actions runner
